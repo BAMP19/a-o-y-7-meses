@@ -5,3 +5,26 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.ambient-piece,.touch-heart{display:none}.flower-stem{stroke-dashoffset:0}}
 
 .ambient-piece.ambient-heart{background:none;border-radius:0;width:auto;height:auto;color:#c36b8d;font:calc(var(--size)*1.5) Georgia,serif;line-height:1}
+
+/* GALERÍA DE RECUERDOS: marcos Polaroid, cinta decorativa y diseño responsive. */
+.memories{margin:38px auto 30px;max-width:550px;position:relative}
+.memories-divider{display:flex;justify-content:center;align-items:center;gap:12px;margin:0 0 21px;color:var(--red);font:23px/1 Georgia,serif}
+.memories-divider span{width:58px;height:1px;background:linear-gradient(90deg,transparent,#d4af87)}
+.memories-divider span:last-child{transform:rotate(180deg)}
+.memories h3{font:400 clamp(32px,6vw,49px)/1.14 var(--script);color:#b84f73;margin:8px 0 5px}
+.memories-note{font:italic 14px/1.6 var(--serif);color:var(--muted);margin-bottom:23px}
+.photo-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px;align-items:start;padding:10px 7px 13px}
+.memory-photo{--tilt:-2.5deg;position:relative;min-width:0;margin:0;padding:10px 10px 13px;background:linear-gradient(145deg,#fffdfb,#fff8f4);border:1px solid #ebcdd2;border-radius:4px;box-shadow:0 9px 22px #9c546522,0 2px 5px #9c546514;transform:rotate(var(--tilt));transition:transform .35s ease,box-shadow .35s ease}
+.memory-photo:nth-child(even){--tilt:2.4deg}.memory-photo:nth-child(3){--tilt:1.6deg}.memory-photo:nth-child(4){--tilt:-2deg}
+.memory-photo:before{content:'';position:absolute;top:-10px;left:50%;width:43%;height:23px;transform:translateX(-50%) rotate(-5deg);background:repeating-linear-gradient(135deg,#eab1c6b5 0 5px,#f6d5dfc9 5px 10px);clip-path:polygon(2% 0,98% 0,96% 20%,100% 40%,96% 60%,100% 80%,98% 100%,2% 100%,4% 80%,0 60%,4% 40%,0 20%);z-index:2;pointer-events:none}
+.memory-photo:nth-child(even):before{transform:translateX(-50%) rotate(5deg)}
+.memory-image{aspect-ratio:1;overflow:hidden;border:1px solid #f0dce0;background:#f8e3eb}
+.memory-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.memory-photo figcaption{font:italic 14px/1.35 var(--serif);color:var(--ink);padding:11px 1px 0;overflow-wrap:anywhere}
+.memory-photo figcaption span{color:var(--red);white-space:nowrap}
+.memory-photo:last-child:nth-child(odd){grid-column:1/-1;width:calc((100% - 24px)/2);justify-self:center}
+.memories-end{font:italic 14px/1.6 var(--serif);color:var(--muted);margin-top:12px}
+@media(hover:hover) and (pointer:fine){.memory-photo:hover{transform:rotate(0) translateY(-5px) scale(1.035);box-shadow:0 15px 30px #9c546530;z-index:3}}
+@media(max-width:600px){.memories{margin:30px auto 25px}.photo-gallery{gap:23px 14px;padding:10px 3px 9px}.memory-photo{padding:6px 6px 10px}.memory-photo figcaption{font-size:12px;padding-top:8px}.memory-photo:before{height:18px;top:-8px}.memory-photo:last-child:nth-child(odd){width:calc((100% - 14px)/2)}}
+@media(max-width:345px){.photo-gallery{grid-template-columns:minmax(0,1fr);max-width:215px;margin:auto;gap:23px}.memory-photo:last-child:nth-child(odd){width:100%}}
+@media(prefers-reduced-motion:reduce){.memory-photo:hover{transform:rotate(var(--tilt))}}
